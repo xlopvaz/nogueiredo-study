@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geogenic arsenic in the Nogueiredo stream — multi-element and Sr-isotope study</title>
+<meta name="description" content="Multi-element (ICP-MS-TOF) and 87Sr/86Sr (MC-ICP-MS) study of a small schist-hosted stream supplying drinking water in Castrelo de Miño (Ourense, NW Spain): spatial, seasonal and isotopic evidence on the origin of arsenic.">
+<meta name="author" content="Xoel López Vázquez">
+<meta name="keywords" content="arsenic, strontium isotopes, 87Sr/86Sr, ICP-MS-TOF, MC-ICP-MS, stream geochemistry, drinking water, Galicia, Castrelo de Miño, Nogueiredo, tungsten, thermal waters">
+<link rel="canonical" href="https://xlopvaz.github.io/nogueiredo-study/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Geogenic arsenic in the Nogueiredo stream (Castrelo de Miño, NW Spain)">
+<meta property="og:description" content="Multi-element, seasonal and 87Sr/86Sr evidence on the origin of arsenic in a small stream used for drinking-water supply.">
+<meta property="og:url" content="https://xlopvaz.github.io/nogueiredo-study/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#1b2a41">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="assets/css/main.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"Geogenic arsenic in a small schist-hosted stream: multi-element, seasonal and 87Sr/86Sr evidence from Nogueiredo (Castrelo de Miño, NW Spain)","author":{"@type":"Person","name":"Xoel López Vázquez","affiliation":{"@type":"Organization","name":"Universidade de Vigo"}},"datePublished":"2026-12-14","inLanguage":"en","keywords":"arsenic; strontium isotopes; ICP-MS-TOF; MC-ICP-MS; drinking water; Galicia","about":["Arsenic","Strontium isotopes","Water quality"]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="topbar" role="banner">
+  <div class="topbar__inner">
+    <a class="brand" href="#top" aria-label="Back to top">
+      <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5" fill="#1b2a41"/><path d="M6 21c4-7 7 3 11-4s6-6 9-3" fill="none" stroke="#7fc4c9" stroke-width="2.2" stroke-linecap="round"/><circle cx="23.5" cy="10" r="2.6" fill="#e07a5f"/></svg>
+      Nogueiredo&nbsp;Study <small>· As &amp; Sr isotopes</small>
+    </a>
+    <span class="topbar__current" id="current-sec" aria-live="polite"></span>
+    <nav aria-label="Primary">
+      <a href="#abstract">Abstract</a>
+      <a href="#results">Results</a>
+      <a href="#isotopes">Sr isotopes</a>
+      <a href="#conclusions">Conclusions</a>
+      <a href="#supplementary">Data</a>
+    </nav>
+  </div>
+</header>
+
+<div class="masthead" id="top">
+  <div class="masthead__inner">
+    <div>
+      <p class="kicker">Research article · Environmental geochemistry <span class="tag">Working paper · not peer reviewed</span></p>
+      <h1 class="title">Geogenic arsenic in a small schist-hosted stream: multi-element, seasonal and <em><sup>87</sup>Sr/<sup>86</sup>Sr</em> evidence from Nogueiredo (NW Spain)</h1>
+      <p class="authors"><strong>Xoel López Vázquez</strong></p>
+      <p class="affil">Department of Analytical and Food Chemistry, Faculty of Chemistry, Universidade de Vigo, Spain.<br>Instrumental analyses at CACTI (Centro de Apoio Científico e Tecnolóxico á Investigación), Universidade de Vigo.</p>
+      <div class="meta-row">
+        <span><b>Version</b> 14 December 2026</span>
+        <span><b>Campaigns</b> 2 &amp; 12 March, 9 September 2026</span>
+        <span><b>Based on</b> BSc thesis (TFG), June 2026, + autumn campaign</span>
+      </div>
+    </div>
+    <figure class="hero-fig" aria-label="Arsenic along the stream in March and September 2026">
+      <div id="hero-chart" class="chart"></div>
+      <figcaption>Dissolved As at the 22 stream points (m1 → m22), March (blue) and September 2026 (red). Dashed line: 10 µg/L limit for drinking water (RD 3/2023).</figcaption>
+    </figure>
+  </div>
+</div>
+
+<div class="keynums" role="list">
+  <div class="keynum" role="listitem"><b>23</b><span>elements quantified by ICP-MS-TOF in water, sediment and biota</span></div>
+  <div class="keynum" role="listitem"><b>22<small>/22</small></b><span>stream points above 10 µg/L As in September 2026 (13/22 in March)</span></div>
+  <div class="keynum" role="listitem"><b>×2.03</b><span>median September/March As ratio; Ca only ×1.12</span></div>
+  <div class="keynum" role="listitem"><b>0.7259→0.7162</b><span><sup>87</sup>Sr/<sup>86</sup>Sr in water from the headwater to the Miño confluence</span></div>
+</div>
+
+<div class="layout">
+  <aside class="toc" aria-label="Contents">
+    <h2>Contents</h2>
+    <ol id="toc-list">
+      <li><a href="#abstract">Abstract</a></li>
+      <li><a href="#introduction">1 Introduction</a></li>
+      <li><a href="#study-area">2 Study area &amp; sampling</a></li>
+      <li><a href="#methods">3 Materials &amp; methods</a></li>
+      <li><a href="#results">4 Results</a></li>
+      <li class="sub"><a href="#r-spatial">4.1 Spatial pattern</a></li>
+      <li class="sub"><a href="#r-seasonal">4.2 March vs September</a></li>
+      <li class="sub"><a href="#r-multi">4.3 Multi-element structure</a></li>
+      <li class="sub"><a href="#r-water-types">4.4 Thermal &amp; groundwater</a></li>
+      <li class="sub"><a href="#r-drinking">4.5 Drinking water</a></li>
+      <li class="sub"><a href="#r-solids">4.6 Sediments &amp; biota</a></li>
+      <li class="sub"><a href="#isotopes">4.7 Sr isotopes</a></li>
+      <li><a href="#discussion">5 Discussion</a></li>
+      <li><a href="#conclusions">6 Conclusions</a></li>
+      <li><a href="#limitations">7 Data quality &amp; limits</a></li>
+      <li><a href="#supplementary">Supplementary data</a></li>
+      <li><a href="#references">References</a></li>
+      <li><a href="#about">About</a></li>
+    </ol>
+    <div class="downloads">
+      <a href="data/data.json" download>Download all data (JSON)</a>
+    </div>
+  </aside>
+
+  <article id="main">
+
+    <!-- ===================== ABSTRACT ===================== -->
+    <section id="abstract" aria-labelledby="h-abstract">
+      <h2 class="sec" id="h-abstract">Abstract</h2>
+      <div class="abstract reveal">
+        <dl>
+          <dt>Background</dt>
+          <dd>The Nogueiredo stream (Castrelo de Miño, Ourense, NW Spain) feeds a drinking-water supply for about 197 people in which arsenic (As) exceeded the 10 µg/L limit in past controls (24 µg/L in 2019). The catchment drains Ordovician–Silurian schists and mica-schists close to former tungsten (W) mines and thermal springs.</dd>
+          <dt>Methods</dt>
+          <dd>On 2 March 2026 water was sampled at 25 points from the intake to the Miño confluence and the thermal zone, plus tap water; sediment and biota (leaves, wood, earthworms) were sampled at five points on 12 March; and 35 waters (stream, Miño, thermal springs, a well, fountains and tap water) on 9 September 2026. Twenty-three elements were quantified by ICP-MS-TOF and <sup>87</sup>Sr/<sup>86</sup>Sr was measured by MC-ICP-MS after Sr-Spec separation.</dd>
+          <dt>Results</dt>
+          <dd>Dissolved As ranged from 7.2 to 14.1 µg/L along the stream in March and from 15.8 to 26.0 µg/L in September, while Ca and Sr rose by only 12–19%. The spatial pattern was the same in both campaigns (R² = 0.82), with step decreases at two confluences and a persistent As high at point m19. Stream water carried radiogenic Sr (<sup>87</sup>Sr/<sup>86</sup>Sr 0.7259–0.7237) that fell to 0.7162 at the Miño confluence; As correlated with <sup>87</sup>Sr/<sup>86</sup>Sr (r = 0.93, p = 0.024). Thermal waters were rich in W (46–128 µg/L) and Rb but low in As relative to Ca.</dd>
+          <dt>Conclusions</dt>
+          <dd>Arsenic is geogenic, released from the local schists and carried by the radiogenic stream water; thermal fluids and the Miño are not its source. Its seasonal doubling is not explained by dilution alone and points to As-specific mobilisation in the dry season, with implications for predictive models based on rainfall.</dd>
+        </dl>
+        <p class="keywords">Keywords <span>arsenic</span><span><sup>87</sup>Sr/<sup>86</sup>Sr</span><span>ICP-MS-TOF</span><span>MC-ICP-MS</span><span>stream geochemistry</span><span>drinking water</span><span>tungsten</span><span>Galicia</span></p>
+      </div>
+
+      <div class="findings">
+        <div class="finding reveal"><i>01</i><p>As in the stream <b>doubled</b> from March to September (median ×2.03) at every one of the 22 points; all exceeded 10 µg/L in September.</p></div>
+        <div class="finding reveal"><i>02</i><p>The rise was <b>As-specific</b>: Fe rose ×1.64, Ca and Sr only ×1.12–1.19, so dilution alone does not explain it.</p></div>
+        <div class="finding reveal"><i>03</i><p>Radiogenic <sup>87</sup>Sr/<sup>86</sup>Sr tracks As (r = 0.93): the As travels with water that has weathered Rb-rich schist.</p></div>
+        <div class="finding reveal"><i>04</i><p>Two confluences (m14, m20) dilute As in both seasons; point m19 is a <b>persistent As input</b> (+44% over m18 in both campaigns).</p></div>
+        <div class="finding reveal"><i>05</i><p>Thermal springs carry W (46–128 µg/L), Rb and Mo but little As per unit Ca: they are <b>not the As source</b>.</p></div>
+        <div class="finding reveal"><i>06</i><p>Riparian leaves keep the local schist <sup>87</sup>Sr/<sup>86</sup>Sr even where the river water is already Miño water.</p></div>
+      </div>
+    </section>
+
+    <!-- ===================== INTRODUCTION ===================== -->
+    <section id="introduction" aria-labelledby="h-intro">
+      <h2 class="sec" id="h-intro"><span class="n">1</span>Introduction</h2>
+      <div class="prose">
+        <p class="lead">Arsenic is among the most consequential natural contaminants of drinking water. Long-term exposure is linked to adverse health effects, and the Spanish regulation (Real Decreto 3/2023) sets a maximum of 10 µg/L in water for human consumption.<span class="cite"><a href="#ref-3">3</a>,<a href="#ref-4">4</a></span></p>
+        <p>In Castrelo de Miño (Ourense, NW Spain), the Nogueiredo stream is one of the sources of a small supply system serving about 197 people. Water is captured at the Coto de Novelle spring and treated at the Nogueiredo drinking-water treatment plant (ETAP, built in 2007, about 7 L/s), which applies coagulation–flocculation, filtration and chlorination.<span class="cite"><a href="#ref-1">1</a>,<a href="#ref-2">2</a></span> The national drinking-water information system (SINAC) recorded 24 µg/L As in 2019. An As-specific filter was installed in 2022, after which values of 7–11 µg/L were reported, still with exceedances such as 11 µg/L in July 2025; in February 2026, after an exceptionally wet winter, the control gave 2 µg/L.<span class="cite"><a href="#ref-1">1</a>,<a href="#ref-5">5</a></span></p>
+        <p>This variability raises two questions that matter for managing the supply: <b>where does the As come from</b>, and <b>how strongly does it depend on hydrological conditions?</b> The catchment is underlain by Palaeozoic metamorphic rocks — schists and mica-schists with quartzite intercalations of Ordovician–Silurian age (about 510–409 Ma)<span class="cite"><a href="#ref-9">9</a></span> — and lies close to the historic Santa Cristina W mine and to the thermal springs of the Miño valley, both linked to granitic intrusions of the Iberian Massif.<span class="cite"><a href="#ref-10">10</a></span> Each of these could in principle deliver As to the water.</p>
+        <p>Here we combine multi-element analysis by time-of-flight ICP-MS with the strontium isotope ratio <sup>87</sup>Sr/<sup>86</sup>Sr measured by multicollector ICP-MS. Because <sup>87</sup>Sr is produced by decay of <sup>87</sup>Rb (half-life about 48.8 Ga), old Rb-rich crust carries radiogenic Sr, and Sr passes from rock to water and organisms without significant isotopic fractionation.<span class="cite"><a href="#ref-15">15</a>–<a href="#ref-17">17</a></span> The ratio therefore fingerprints water sources and the bioavailable Sr pool. Three campaigns — two in the wet March of 2026 and one at the end of the dry season in September 2026 — allow spatial, seasonal and isotopic evidence to be read together.</p>
+      </div>
+    </section>
+
+    <!-- ===================== STUDY AREA ===================== -->
+    <section id="study-area" aria-labelledby="h-area">
+      <h2 class="sec" id="h-area"><span class="n">2</span>Study area and sampling</h2>
+      <div class="prose">
+        <p>The Nogueiredo stream runs north from the water-intake dam (m1) through riparian woodland dominated by oak and ferns to its mouth in the Miño reservoir. Sampling points were chosen at landmarks such as confluences with other streams, a sewage-pipe crossing (m12) and the thermal and former-mining zone downstream of the Castrelo dam (m25).</p>
+      </div>
+
+      <figure class="fig reveal" id="fig-map">
+        <div class="fig__frame">
+          <div class="fig__head">
+            <span class="fig__label">Figure 1</span>
+            <div class="seg" role="group" aria-label="Campaign shown on map">
+              <button type="button" data-map="march" aria-pressed="true">March 2026</button>
+              <button type="button" data-map="sept" aria-pressed="false">September 2026</button>
+            </div>
+          </div>
+          <div id="map" role="img" aria-label="Map of sampling points coloured by dissolved arsenic"></div>
+          <div class="map-key" id="map-key"></div>
+        </div>
+        <figcaption class="cap"><b>Figure 1 | Sampling points and dissolved As.</b> Water points m1–m25 of the first campaign; circle colour gives dissolved As (µg/L) in the selected campaign, and a dark ring marks the five points of the 12 March campaign for sediment, biota and Sr isotopes (P8, P15, P21, P24, P25). Selecting a point shows its values. Thermal springs, the well and fountains sampled only in September are not mapped because their coordinates were not recorded in the available files. Basemap © OpenStreetMap contributors.</figcaption>
+      </figure>
+
+      <ol class="timeline" aria-label="Timeline of the supply system and of this study">
+        <li><b>2007</b><span>Nogueiredo ETAP built (about 7 L/s).</span></li>
+        <li><b>2019</b><span>24 µg/L As recorded in the supply.</span></li>
+        <li><b>2022</b><span>As-specific filter installed; 7–11 µg/L afterwards.</span></li>
+        <li><b>Jul 2025</b><span>11 µg/L, above the limit.</span></li>
+        <li><b>Mar 2026</b><span>Campaigns 1 (2 Mar) and 2 (12 Mar), after a winter at about 150% of normal rainfall.</span></li>
+        <li><b>Sep 2026</b><span>Campaign 3 (9 Sep), end of the dry season: 35 waters.</span></li>
+      </ol>
+
+      <div class="table-wrap reveal">
+        <table class="data">
+          <caption><b>Table 1 | Sampling campaigns.</b></caption>
+          <thead><tr><th>Campaign</th><th>Date</th><th>Matrices</th><th class="r">Samples</th><th>Measurements</th></tr></thead>
+          <tbody>
+            <tr><td>1 — longitudinal survey</td><td>2 March 2026</td><td>Stream (m1–m22), Miño (m23–m24), thermal/mining zone (m25), tap water (m26–m27)</td><td class="r">27</td><td>23 elements, ICP-MS-TOF</td></tr>
+            <tr><td>2 — five key points</td><td>12 March 2026</td><td>Water, bed sediment (total and bioavailable), leaves, wood, earthworms at P8, P15, P21, P24, P25</td><td class="r">25</td><td>23 elements; <sup>87</sup>Sr/<sup>86</sup>Sr by MC-ICP-MS</td></tr>
+            <tr><td>3 — dry season</td><td>9 September 2026</td><td>Stream (m1–m22), Miño (m23–m24), thermal zone and springs (m25–m29), tap water (m30–m32), well (m33), fountains (m34–m35)</td><td class="r">35</td><td>22 elements, ICP-MS-TOF</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="prose"><p>In September the numbering after m22 changes: m23–m24 are Miño water, m25 the Castrelo thermal spring, m26 the river beside the thermal zone (the equivalent of March m25), and m27–m29 the Prexigueiro, Chavasqueiras and Burgas thermal springs.</p></div>
+    </section>
+
+    <!-- ===================== METHODS ===================== -->
+    <section id="methods" aria-labelledby="h-methods">
+      <h2 class="sec" id="h-methods"><span class="n">3</span>Materials and methods</h2>
+      <h3><span class="n">3.1</span>Sample collection and preparation</h3>
+      <div class="prose">
+        <p>Water and bed sediment were collected in 50 mL polypropylene tubes cleaned with 2% (v/v) ultrapure HNO<sub>3</sub> and rinsed three times with sample on site. Waters were filtered (0.45 µm) and acidified to 2% (v/v) HNO<sub>3</sub>; for isotope analysis the five waters of campaign 2 were evaporated to dryness at 60 °C to preconcentrate Sr. Earthworms (Lumbricidae; three individuals per point) were depurated for 48–72 h on moist filter paper, then dried at 65 °C. Leaves, wood and sediment were dried at 65 °C to constant mass and ground in an agate mortar. Biota were digested in closed Savillex® PTFE vessels with HNO<sub>3</sub>:H<sub>2</sub>O<sub>2</sub> (4:1) at 110 °C for 16 h. Sediments were digested in two steps (HNO<sub>3</sub>/HF, then HNO<sub>3</sub>/HCl, 110 °C, 16 h each). The bioavailable fraction was extracted with 0.1 M HNO<sub>3</sub> by ultrasound (3 min) and centrifugation.</p>
+        <p>Sr was separated from the matrix on Sr-Spec resin (100–150 µm) in 3 mL Pasteur-pipette columns: matrix eluted with 7 M HNO<sub>3</sub>, Sr with 0.05 M HNO<sub>3</sub>.</p>
+      </div>
+      <h3><span class="n">3.2</span>Instrumentation</h3>
+      <div class="prose">
+        <p>Elements were determined on an ICP-MS-TOF (S2, TOFwerk AG) using a collision cell with He to remove polyatomic interferences, in particular <sup>40</sup>Ar<sup>35</sup>Cl<sup>+</sup> on <sup>75</sup>As. Seventy-one isotopes of 52 elements were monitored and 23 elements quantified by external calibration; internal standards (Y, Rh, In) gave no improvement and were not used. <sup>87</sup>Sr/<sup>86</sup>Sr was measured on a Neptune MC-ICP-MS (Thermo Scientific) at 200 µg/L Sr by sample–standard bracketing with NIST SRM 987. Both instruments belong to CACTI, Universidade de Vigo.</p>
+      </div>
+      <div class="table-wrap reveal">
+        <table class="data" id="tbl-qa">
+          <caption><b>Table 2 | Analytical figures of merit.</b> LOD = 3 s and LOQ = 10 s of the calibration blank divided by the slope.</caption>
+          <thead><tr><th>Quantity</th><th class="r">Value</th><th>Note</th></tr></thead>
+          <tbody>
+            <tr><td>Calibration linearity</td><td class="r">R² &gt; 0.999</td><td>6 standards; 0.1–50 µg/L (most elements), 1–500 µg/L (As, Fe, Se, Zn), 10–1000 µg/L (Ca), campaign 1</td></tr>
+            <tr><td>As LOD / LOQ, March</td><td class="r">0.03 / 0.11 µg/L</td><td>Campaign 1</td></tr>
+            <tr><td>As LOD / LOQ, September</td><td class="r" id="qa-as-sep">–</td><td>Campaign 3</td></tr>
+            <tr><td>Precision (RSD)</td><td class="r">&lt; 5%</td><td>All elements, campaign 1</td></tr>
+            <tr><td>NIST SRM 987, measured</td><td class="r" id="qa-srm">–</td><td>2SD, n = 30</td></tr>
+            <tr><td>NIST SRM 987, certified</td><td class="r">0.71034 ± 0.00026</td><td>95% confidence interval</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3><span class="n">3.3</span>Data treatment</h3>
+      <div class="prose">
+        <p>Correlations were evaluated with Spearman’s ρ, group differences with Kruskal–Wallis and Dunn post-hoc tests, and significance set at p ≤ 0.05. Principal component analysis used z-standardised concentrations. For the seasonal comparison, each stream point’s September/March ratio was computed and a least-squares line fitted to September against March As, with Cook’s distance to check the influence of single points. A two-end-member mixing model on Sr concentration and <sup>87</sup>Sr/<sup>86</sup>Sr was used to estimate the share of stream-type Sr at each point of campaign 2. The figures on this page are drawn directly from the tabulated results in the <a href="#supplementary">supplementary data</a>.</p>
+      </div>
+    </section>
+
+    <!-- ===================== RESULTS ===================== -->
+    <section id="results" aria-labelledby="h-results">
+      <h2 class="sec" id="h-results"><span class="n">4</span>Results</h2>
+
+      <section id="r-spatial">
+        <h3><span class="n">4.1</span>Spatial pattern of dissolved arsenic</h3>
+        <div class="prose">
+          <p>In March, As was highest in the upper and middle stream (m1–m13, 9.7–12.3 µg/L), dropped to about 8 µg/L after the confluence at m14, peaked again at m19 (14.1 µg/L) and fell to 7.2–8.4 µg/L in the lowest reach (m20–m22). The Miño River carried 1.8–3.8 µg/L. A Kruskal–Wallis test confirmed differences between zones (χ² = 14.5, p = 0.002). The same shape reappeared in September at roughly twice the level (Figure 2).</p>
+        </div>
+        <figure class="fig reveal" id="fig-profile">
+          <div class="fig__frame">
+            <div class="fig__head"><span class="fig__label">Figure 2</span><div class="legend" id="leg-profile"></div></div>
+            <div class="chart" id="chart-profile"></div>
+          </div>
+          <figcaption class="cap"><b>Figure 2 | Longitudinal profile of dissolved As.</b> Stream points m1 (water intake) to m22 (upstream of the mouth) in the two campaigns. Shaded bands mark the two confluences where As falls while Ca and Sr rise (m14, m20); the arrow marks the persistent As high at m19. Dashed line: 10 µg/L limit.</figcaption>
+        </figure>
+      </section>
+
+      <section id="r-seasonal">
+        <h3><span class="n">4.2</span>March versus September: a selective doubling <span class="new">new · Sep 2026</span></h3>
+        <div class="prose">
+          <p>Every stream point had more As in September than in March. The September/March ratio ranged from <span class="num" data-k="fac-min">–</span> to <span class="num" data-k="fac-max">–</span> (median <span class="num" data-k="fac-med">–</span>), and the points kept their rank: a straight line explains <span class="num" data-k="r2">–</span> of the variance (Figure 3a). Only m12, the sewage-pipe point that was anomalously low in March, approaches the usual influence threshold (Cook’s distance <span class="num" data-k="cook12">–</span> vs 4/n = <span class="num" data-k="cookthr">–</span>).</p>
+          <p>The rise was not shared by the major dissolved constituents (Figure 3c). Calcium increased by a median of 12% and Sr by 19%, whereas Fe rose by 64% and As by 103%. If lower river flow alone had concentrated the water, all conservative solutes would have risen by a similar factor.</p>
+        </div>
+        <figure class="fig reveal" id="fig-seasonal">
+          <div class="fig__frame">
+            <div class="fig__head"><span class="fig__label">Figure 3</span></div>
+            <div class="panels three">
+              <div class="panel chart" id="chart-scatter"></div>
+              <div class="panel chart" id="chart-factor"></div>
+              <div class="panel chart" id="chart-elements"></div>
+            </div>
+          </div>
+          <figcaption class="cap"><b>Figure 3 | Seasonal change at the 22 stream points.</b> <b>a</b>, September against March As with the least-squares line (orange) and the line of the median ratio through the origin (dashed). <b>b</b>, September/March ratio at each point; the rainfall model of the BSc thesis predicted ×1.5 for a normal year and ×3.0 for a dry one. <b>c</b>, Median September/March ratio by element with interquartile range (Fe: <sup>54</sup>Fe in March, <sup>57</sup>Fe in September).</figcaption>
+        </figure>
+      </section>
+
+      <section id="r-multi">
+        <h3><span class="n">4.3</span>Multi-element structure</h3>
+        <div class="prose">
+          <p>In September the stream, the Miño and the thermal zone formed three chemically distinct water types (Figure 4). Stream water is defined by As; the Miño by Ca and Sr with little As; the thermal waters by W, Rb, Sr and, at the river point beside the thermal zone (m26), by Fe and Mn (230 µg/L Mn, the highest value measured). Within the stream, As decreases in step with increasing Ca, Sr and Ba downstream.</p>
+        </div>
+        <figure class="fig reveal" id="fig-heat">
+          <div class="fig__frame">
+            <div class="fig__head"><span class="fig__label">Figure 4</span><div class="legend" id="leg-heat"></div></div>
+            <div class="chart" id="chart-heat"></div>
+          </div>
+          <figcaption class="cap"><b>Figure 4 | Element signatures of the September waters.</b> Z-scores computed for each element across the 29 waters shown (Miño, stream, thermal zone); red above and blue below that element’s mean. W in the stream and the Miño is below its LOQ, so those cells show only that it is absent.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <p>Principal component analysis confirms this structure (Figure 5). For the stream alone, the first component (<span class="num" data-k="pca1-1">–</span> of the variance) opposes As to Ca, Sr, Ba, Fe and Mn and orders the points from the headwater to the mouth. With the Miño and thermal waters included, a second axis separates the W- and Rb-bearing thermal springs from the Fe- and Mn-rich river point m26.</p>
+        </div>
+        <figure class="fig reveal" id="fig-pca">
+          <div class="fig__frame">
+            <div class="fig__head">
+              <span class="fig__label">Figure 5</span>
+              <div class="seg" role="group" aria-label="PCA data set">
+                <button type="button" data-pca="stream" aria-pressed="true">Stream only (n = 22)</button>
+                <button type="button" data-pca="full" aria-pressed="false">Stream + Miño + thermal (n = 29)</button>
+              </div>
+            </div>
+            <div class="chart" id="chart-pca"></div>
+          </div>
+          <figcaption class="cap"><b>Figure 5 | Principal component analysis of the September waters.</b> Biplot of z-standardised concentrations; arrows are loadings scaled to the score range. Elements: As, Ca, Sr, Ba, Mn, Fe, Co; the full set adds Rb and W (Rb is nearly constant in the stream, 4.3–4.8 µg/L). Ag, Tl, Bi, U, Ni, Se and Mo were left out (see <a href="#limitations">Section 7</a>).</figcaption>
+        </figure>
+
+        <figure class="fig reveal" id="fig-corr">
+          <div class="fig__frame">
+            <div class="fig__head"><span class="fig__label">Figure 6</span><div class="legend" id="leg-corr"></div></div>
+            <div class="chart" id="chart-corr" style="max-width:560px;margin:0 auto"></div>
+          </div>
+          <figcaption class="cap"><b>Figure 6 | Spearman correlations, September waters</b> (stream, Miño and thermal zone, n = 29). Circle area and colour show ρ; open cells are not significant (p &gt; 0.05). As is negatively correlated with Ca, Sr, Ba and W across the system.</figcaption>
+        </figure>
+      </section>
+
+      <section id="r-water-types">
+        <h3><span class="n">4.4</span>Thermal waters and groundwater <span class="new">new · Sep 2026</span></h3>
+        <div class="prose">
+          <p>The September campaign added the thermal springs of the area, a well and two fountains. The thermal springs are rich in W (46–128 µg/L), Rb (31–93 µg/L) and Mo but, except Prexigueiro (10.5 µg/L), low in As (4–5 µg/L at Chavasqueiras and Burgas). Expressed per unit Ca, which removes the effect of overall mineralisation, the stream carries 7–41 ×10<sup>−3</sup> As/Ca (median 27), the thermal waters 0.5–5 ×10<sup>−3</sup> and the Miño about 0.3 ×10<sup>−3</sup> (Figure 7b). The well (16.0 µg/L) and the Fonte dep fountain (18.8 µg/L) have As/Ca ratios similar to the stream and both exceed 10 µg/L, indicating that As is present in shallow groundwater of the schist catchment, not only in the stream.</p>
+          <p>At the river point beside the thermal zone, As changed little between seasons (16.0 → 17.8 µg/L) and W rose from 46 to 61 µg/L — far less than the stream’s doubling. On 12 March the same location (P25) gave W 0.25 µg/L and As 2.8 µg/L because the sample was dominated by Miño water released from the dam; the thermal signal there is intermittent.</p>
+        </div>
+        <figure class="fig reveal" id="fig-types">
+          <div class="fig__frame">
+            <div class="fig__head"><span class="fig__label">Figure 7</span><div class="legend" id="leg-types"></div></div>
+            <div class="panels two">
+              <div class="panel chart" id="chart-types"></div>
+              <div class="panel chart" id="chart-asca"></div>
+            </div>
+          </div>
+          <figcaption class="cap"><b>Figure 7 | Arsenic across water types, September 2026.</b> <b>a</b>, Dissolved As by water type; each dot is one sample (hover for its name). <b>b</b>, As/Ca mass ratio (×10<sup>−3</sup>, log scale) against W: the stream and groundwater plot at high As/Ca and no W, thermal waters at low As/Ca and high W.</figcaption>
+        </figure>
+      </section>
+
+      <section id="r-drinking">
+        <h3><span class="n">4.5</span>Drinking water</h3>
+        <div class="prose">
+          <p>Tap water contained 1.1–1.3 µg/L As in March and 1.4–1.6 µg/L in September, well below the limit, while the stream at the intake (m1) and at the ETAP cascade (m11) rose from 10.8–11.9 to 23.6–24.3 µg/L. The apparent removal therefore stayed at or above about 88% in March and 93% in September (Figure 8). Copper increased with stagnation in the household pipes: from 175 to 852 µg/L overnight in March and from 232 to 271 µg/L after 6 h in September, below the 2000 µg/L parametric value.</p>
+        </div>
+        <figure class="fig reveal" id="fig-tap">
+          <div class="fig__frame">
+            <div class="fig__head"><span class="fig__label">Figure 8</span><div class="legend" id="leg-tap"></div></div>
+            <div class="chart" id="chart-tap" style="max-width:640px"></div>
+          </div>
+          <figcaption class="cap"><b>Figure 8 | Raw water at the intake versus tap water.</b> Stream at the intake (m1) and ETAP cascade (m11) against household tap samples in each campaign. That the sampled households are supplied by the Nogueiredo ETAP is assumed, not verified.</figcaption>
+        </figure>
+      </section>
+
+      <section id="r-solids">
+        <h3><span class="n">4.6</span>Sediments and biota</h3>
+        <div class="prose">
+          <p>Bed sediments are the main As and W reservoir (Figure 9). Total As reached 54–56 µg/g at P15 and P21 together with the highest Fe, and As and Fe were perfectly rank-correlated across the five sediments (ρ = 1, p = 0.017), consistent with retention on Fe oxyhydroxides. Only 2.1–4.5 µg/g As was extractable with dilute acid. Sediment at the thermal/mining point P25 held 25,319 µg/g W. Earthworms there contained 100 µg/g As and 2,774 µg/g W — about ten and eight times those upstream — whereas leaves stayed at 1.4–1.8 µg/g As at all points.</p>
+        </div>
+        <figure class="fig reveal" id="fig-solids">
+          <div class="fig__frame">
+            <div class="fig__head">
+              <span class="fig__label">Figure 9</span>
+              <div class="seg" role="group" aria-label="Element shown">
+                <button type="button" data-solid="75As" aria-pressed="true">As</button>
+                <button type="button" data-solid="182W" aria-pressed="false">W</button>
+                <button type="button" data-solid="54Fe" aria-pressed="false">Fe</button>
+                <button type="button" data-solid="88Sr" aria-pressed="false">Sr</button>
+              </div>
+            </div>
+            <div class="chart" id="chart-solids"></div>
+            <div class="legend" id="leg-solids" style="margin-top:.4rem"></div>
+          </div>
+          <figcaption class="cap"><b>Figure 9 | Element content of sediments and biota, 12 March 2026.</b> Total sediment, bioavailable sediment (0.1 M HNO<sub>3</sub>), leaves, wood and earthworms at the five points, in µg/g dry mass (log scale). Earthworms were found only at P8, P21 and P25 and wood was sampled at P15 and P25.</figcaption>
+        </figure>
+      </section>
+
+      <section id="isotopes">
+        <h3><span class="n">4.7</span>Strontium isotopes</h3>
+        <div class="prose">
+          <p>SRM 987 gave <span class="num" data-k="srm">–</span> (2SD, n = 30), within the certified 0.71034 ± 0.00026. Stream water at P8, P15 and P21 was radiogenic (0.72589–0.72375), consistent with weathering of old Rb-rich crust; at the confluence and thermal points (P24, P25) it fell to 0.71778 and 0.71624 (Figure 10a). This drop is about 70 times the typical 2SD of a sample (about 0.00013). Leaves, wood and earthworms fall in the same range (mean 0.7221, 0.7229 and 0.7195; Kruskal–Wallis between matrices p = 0.85).</p>
+          <p>Upstream, leaves match the water (−0.001 to −0.002). At P24 and P25 the order reverses: leaves (0.7204, 0.7206) are more radiogenic than the water (+0.0026, +0.0044), keeping the local schist signature while the river water is already Miño water. The earthworm at P21 (0.7155) lies well below both the water and the leaves of that point.</p>
+          <p>In the waters, <sup>87</sup>Sr/<sup>86</sup>Sr increases with 1/Ca (r = <span class="num" data-k="rinvca">–</span>, p = <span class="num" data-k="pinvca">–</span>), the signature of mixing between two water masses, and As increases with <sup>87</sup>Sr/<sup>86</sup>Sr (r = <span class="num" data-k="ras">–</span>, p = <span class="num" data-k="pas">–</span>; Figure 10b, c). <span class="new">new</span></p>
+        </div>
+        <figure class="fig reveal" id="fig-iso">
+          <div class="fig__frame">
+            <div class="fig__head"><span class="fig__label">Figure 10</span><div class="legend" id="leg-iso"></div></div>
+            <div class="panels three">
+              <div class="panel chart" id="chart-iso"></div>
+              <div class="panel chart" id="chart-mix"></div>
+              <div class="panel chart" id="chart-asr"></div>
+            </div>
+          </div>
+          <figcaption class="cap"><b>Figure 10 | <sup>87</sup>Sr/<sup>86</sup>Sr in water and biota, 12 March 2026.</b> <b>a</b>, Ratio at each point by matrix; bars show 2SD where larger than the symbol. Grey lines: modern seawater (0.7092) and the global mean of river water (0.7119).<span class="cite"><a href="#ref-30">30</a>,<a href="#ref-31">31</a></span> <b>b</b>, Water ratio against 1/Ca. <b>c</b>, Dissolved As against water ratio. Total sediments (0.736–0.770, 2SD 0.006–0.011) are listed in Table S4 but not plotted because of their poor precision.</figcaption>
+        </figure>
+        <div class="prose">
+          <p>A two-end-member mixing model between the headwater (P8) and Miño-dominated water (P25) attributes more than 95% of the Sr at P15 and P21 to stream-type water, yet As there is 9.3 and 6.7 µg/L instead of the 11.8 and 11.7 µg/L that mixing with Miño water would predict. The As decrease within the stream therefore occurs inside the catchment — through As-poor tributaries and/or retention on Fe phases — and not by inflow from the Miño.</p>
+        </div>
+      </section>
+    </section>
+
+    <!-- ===================== DISCUSSION ===================== -->
+    <section id="discussion" aria-labelledby="h-disc">
+      <h2 class="sec" id="h-disc"><span class="n">5</span>Discussion</h2>
+      <h3>An isotopically traced geogenic source</h3>
+      <div class="prose">
+        <p>Three observations converge on the schists of the catchment as the As source. The highest As occurs in the headwater, far from the thermal zone; As is carried by the most radiogenic water, whose Sr derives from Rb-rich minerals (Rb/Sr 0.46 at P8 against 0.05 at P24–P25); and the thermal waters, the obvious alternative, have As/Ca ratios mostly an order of magnitude lower than the stream and carry W, which is absent from the stream. Wells and fountains of the area share the stream’s As/Ca, so the source is regional shallow groundwater in the schist rather than a point discharge.</p>
+      </div>
+      <h3>Dilution and attenuation along the stream</h3>
+      <div class="prose">
+        <p>The step decreases at m14 and m20 coincide with increases in Ca and Sr in both campaigns. Treating m14 as a mixture of m13 water and an As-free tributary gives a tributary share of 32% in March and 24% in September, with about 1,700–2,200 µg/L Ca and 31–39 µg/L Sr — the same input in both seasons, proportionally smaller in summer. Point m19 is the converse: an As input 44–45% above m18 in both campaigns with no rise in Ca, best explained by As-rich groundwater entering at that spot. Between P8 and P21 the isotopes show that the Miño plays no part, so the decrease within the stream reflects tributaries and, as the sediment As–Fe correlation suggests, sorption on Fe oxyhydroxides.<span class="cite"><a href="#ref-6">6</a></span></p>
+      </div>
+      <h3>Why does arsenic double in summer?</h3>
+      <div class="prose">
+        <p>The rainfall model of the BSc thesis assumes that As varies by dilution and predicted ×1.5 for a normal year and ×3.0 for a dry year relative to March 2026. The observed median ×2.03 falls between them, but the near-constant Ca and Sr show that the change is not a simple concentration effect. The parallel rise of Fe and Co points to release of As from Fe oxyhydroxides under the warmer, lower-flow and less oxic conditions of late summer, a well-documented mechanism in natural waters.<span class="cite"><a href="#ref-6">6</a></span> A rainfall-only model therefore captures the direction and order of magnitude but cannot be refined further without a term for As-specific mobilisation.</p>
+      </div>
+      <h3>Implications for the supply</h3>
+      <div class="prose">
+        <p>At the end of the dry season the raw water at the intake reached 23.6 µg/L, above the 2019 maximum recorded in treated water, yet tap water stayed at 1.4–1.6 µg/L. The treatment therefore copes with the seasonal peak, but its margin depends on maintenance of the As filter. September is the critical period for control, and private wells and fountains in the schist area may exceed the limit without treatment.</p>
+      </div>
+      <div class="callout">The arsenic that reaches the Nogueiredo intake is a property of the rock, not of a discharge: it follows the schist-derived water, doubles at the end of summer, and is diluted by tributaries rather than by the Miño.</div>
+    </section>
+
+    <!-- ===================== CONCLUSIONS ===================== -->
+    <section id="conclusions" aria-labelledby="h-concl">
+      <h2 class="sec" id="h-concl"><span class="n">6</span>Conclusions</h2>
+      <div class="prose">
+        <ol>
+          <li>Twenty-three elements were quantified in water, sediment and biota with a single ICP-MS-TOF method, and <sup>87</sup>Sr/<sup>86</sup>Sr was measured by MC-ICP-MS with accuracy verified on NIST SRM 987.</li>
+          <li>Dissolved As in the Nogueiredo stream is geogenic and associated with the radiogenic Sr of the local metamorphic rocks; the thermal springs and the Miño River are not its source.</li>
+          <li>The spatial pattern of As is stable between seasons and controlled by two diluting confluences and one persistent input (m19).</li>
+          <li>From March to September 2026, As doubled at all 22 stream points and every point exceeded 10 µg/L in September; the change is As-specific and accompanied by Fe.</li>
+          <li>Sediments retain As with Fe and the thermal/mining zone concentrates W in sediment and earthworms; riparian vegetation preserves the local Sr isotope signature.</li>
+          <li>Tap water remained below 1.7 µg/L As in both campaigns despite the seasonal peak in raw water.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== LIMITATIONS ===================== -->
+    <section id="limitations" aria-labelledby="h-lim">
+      <h2 class="sec" id="h-lim"><span class="n">7</span>Data quality and limitations</h2>
+      <div class="prose">
+        <ul>
+          <li><b>Calibration intercept at trace level (September).</b> For Ag, Tl, Bi and U the unweighted calibration line has an intercept that alone corresponds to about 0.07–0.10 µg/L, close to the values measured in the stream. These elements are reported in Table S1 but not interpreted, and U was excluded from the multivariate analysis. The same effect raises September tap-water As by an estimated 0.3–0.4 µg/L.</li>
+          <li><b>Excluded elements.</b> Ni, Se and Mo were below their LOQ in most September waters, and <sup>69</sup>Ga halved between campaigns, an artefact attributed to the <sup>138</sup>Ba<sup>2+</sup> interference at m/z 69.</li>
+          <li><b>Blanks.</b> In September the procedural blanks used for each element follow the laboratory’s criteria: blk2 alone where blk1 was contaminated, their mean otherwise, and the calibration blank for Zn.</li>
+          <li><b>Sediment isotopes.</b> Total sediments gave 2SD of 0.006–0.011, about 50 times worse than other samples, possibly from incomplete Rb removal; they are not interpreted.</li>
+          <li><b>Units of solids.</b> Solid concentrations are expressed in µg/g dry mass. The thesis tables labelled them mg/g; values such as 25,319 for W in sediment are only physically possible in µg/g.</li>
+          <li><b>Sample size.</b> Isotopes rest on five waters and 12 biota samples; correlations with n = 5 are indicative. Campaign 3 has no isotope data.</li>
+          <li><b>Supply.</b> Whether the sampled households are supplied by the Nogueiredo ETAP, and which filter it uses, was not verified.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== SUPPLEMENTARY ===================== -->
+    <section id="supplementary" aria-labelledby="h-supp">
+      <h2 class="sec" id="h-supp">Supplementary data</h2>
+      <div class="prose"><p>All results used on this page. Values are concentrations in µg/L for waters and µg/g dry mass for solids; grey values are below the LOD of that campaign, red values for As exceed 10 µg/L. Each table can be downloaded as CSV.</p></div>
+      <div class="supp-controls">
+        <div class="seg" role="group" aria-label="Supplementary table">
+          <button type="button" data-supp="S1" aria-pressed="true">S1 · Waters, Sep 2026</button>
+          <button type="button" data-supp="S2" aria-pressed="false">S2 · Waters, 2 Mar 2026</button>
+          <button type="button" data-supp="S3" aria-pressed="false">S3 · Water, sediment &amp; biota, 12 Mar 2026</button>
+          <button type="button" data-supp="S4" aria-pressed="false">S4 · Sr isotopes</button>
+        </div>
+        <button type="button" class="btn" id="csv-btn">Download CSV</button>
+      </div>
+      <div class="table-wrap" id="supp-table" tabindex="0" aria-live="polite"></div>
+    </section>
+
+    <!-- ===================== REFERENCES ===================== -->
+    <section id="references" aria-labelledby="h-refs">
+      <h2 class="sec" id="h-refs">References</h2>
+      <ol class="refs">
+        <li id="ref-1">Ministerio de Sanidad. Sistema de Información Nacional de Agua de Consumo (SINAC). <a href="https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionDetalleRed.do">sinac.sanidad.gob.es</a> (accessed 19 March 2026).</li>
+        <li id="ref-2">Augas de Galicia. ETAP (Nogueiredo), Castrelo de Miño. augasdegalicia.xunta.gal (accessed 19 March 2026).</li>
+        <li id="ref-3">Real Decreto 3/2023, de 10 de enero, criterios técnico-sanitarios de la calidad del agua de consumo. BOE 2023. <a href="https://www.boe.es/eli/es/rd/2023/01/10/3">boe.es/eli/es/rd/2023/01/10/3</a>.</li>
+        <li id="ref-4">Frisbie, S. H.; Mitchell, E. J. Arsenic in drinking water: an analysis of global drinking water regulations and recommendations for updates to protect public health. <i>PLoS One</i> <b>2022</b>, 17, e0263505. <a href="https://doi.org/10.1371/journal.pone.0263505">doi:10.1371/journal.pone.0263505</a></li>
+        <li id="ref-5">Xunta de Galicia. Actuacións levadas a cabo para reducir o nivel de arsénico no sistema de abastecemento de Castrelo de Miño. <a href="https://www.xunta.gal/hemeroteca/-/nova/149870/actuacions-levadas-cabo-para-reducir-nivel-arsenico-sistema-abastecemento-castrelo">xunta.gal</a> (accessed 19 March 2026).</li>
+        <li id="ref-6">Smedley, P. L.; Kinniburgh, D. G. A review of the source, behaviour and distribution of arsenic in natural waters. <i>Appl. Geochem.</i> <b>2002</b>, 17, 517–568. <a href="https://doi.org/10.1016/S0883-2927(02)00018-5">doi:10.1016/S0883-2927(02)00018-5</a></li>
+        <li id="ref-7">Thirunavukkarasu, O. S.; Viraraghavan, T.; Subramanian, K. S. Removal of arsenic in drinking water by iron oxide-coated sand and ferrihydrite — batch studies. <i>Water Qual. Res. J.</i> <b>2001</b>, 36, 55–70. <a href="https://doi.org/10.2166/wqrj.2001.004">doi:10.2166/wqrj.2001.004</a></li>
+        <li id="ref-8">Agencia Estatal de Meteorología. Resumen de las precipitaciones en España. aemet.es (accessed 20 April 2026).</li>
+        <li id="ref-9">Xunta de Galicia. Información xeolóxica e hidroxeolóxica de Galicia: cartografía do substrato xeolóxico. mapas.xunta.gal (accessed 19 March 2026).</li>
+        <li id="ref-10">Chicharro, E.; Martín-Crespo, T.; Gómez-Ortiz, D.; et al. Geology and gravity modeling of the Logrosán Sn–(W) ore deposits (Central Iberian Zone, Spain). <i>Ore Geol. Rev.</i> <b>2015</b>, 65, 294–307.</li>
+        <li id="ref-11">Thomas, R. <i>Practical Guide to ICP-MS</i>; CRC Press: Boca Raton, 2003.</li>
+        <li id="ref-12">Husáková, L.; Urbanová, I.; Šrámková, J.; et al. Analytical capabilities of ICP-oa-TOF-MS for multi-element analysis of food and beverages. <i>Food Chem.</i> <b>2011</b>, 129, 1287–1296. <a href="https://doi.org/10.1016/j.foodchem.2011.05.047">doi:10.1016/j.foodchem.2011.05.047</a></li>
+        <li id="ref-13">Wilschefski, S. C.; Baxter, M. R. Inductively coupled plasma mass spectrometry: introduction to analytical aspects. <i>Clin. Biochem. Rev.</i> <b>2019</b>, 40, 115–135.</li>
+        <li id="ref-14">Lomax-Vogt, M. C.; Liu, F.; Olesik, J. W. A searchable/filterable database of elemental, doubly charged, and polyatomic ions that can cause spectral overlaps in ICP-MS. <i>Spectrochim. Acta B</i> <b>2021</b>, 179, 106098. <a href="https://doi.org/10.1016/j.sab.2021.106098">doi:10.1016/j.sab.2021.106098</a></li>
+        <li id="ref-15">IUPAC CIAAW. Isotopic abundances. <a href="https://www.ciaaw.org/isotopic-abundances.htm">ciaaw.org</a> (accessed 10 April 2026).</li>
+        <li id="ref-16">Capo, R. C.; Stewart, B. W.; Chadwick, O. A. Strontium isotopes as tracers of ecosystem processes: theory and methods. <i>Geoderma</i> <b>1998</b>, 82, 197–225.</li>
+        <li id="ref-17">Frank, A. B.; Frei, R.; Kristiansen, K.; et al. A multi-proxy, bioavailable strontium isotope baseline for southern Almería, Spain. <i>Appl. Geochem.</i> <b>2022</b>, 144, 105405.</li>
+        <li id="ref-18">Rehkämper, M.; Schönbächler, M.; Stirling, C. H. Multiple collector ICP-MS: introduction to instrumentation, measurement techniques and analytical capabilities. <i>Geostand. Newsl.</i> <b>2001</b>, 25, 23–40.</li>
+        <li id="ref-19">Yang, L. Accurate and precise determination of isotopic ratios by MC-ICP-MS: a review. <i>Mass Spectrom. Rev.</i> <b>2009</b>, 28, 990–1011. <a href="https://doi.org/10.1002/mas.20251">doi:10.1002/mas.20251</a></li>
+        <li id="ref-20">Turner, A. Marine pollution from antifouling paint particles. <i>Mar. Pollut. Bull.</i> <b>2010</b>, 60, 159–171. <a href="https://doi.org/10.1016/j.marpolbul.2009.12.004">doi:10.1016/j.marpolbul.2009.12.004</a></li>
+        <li id="ref-21">Gaillardet, J.; Viers, J.; Dupré, B. Trace elements in river waters. In <i>Treatise on Geochemistry</i>, 2nd ed.; Elsevier: Amsterdam, 2014; pp 195–235.</li>
+        <li id="ref-22">MeteoGalicia. Rede meteorolóxica: histórico de datos. meteogalicia.gal (accessed 26 May 2026).</li>
+        <li id="ref-23">Rahman, M. M.; Mohd Yusof, A.; Wood, A. K. H.; et al. Determination of arsenic(III) and arsenic(V) species by preconcentration and ICP-MS in drinking water samples. <i>Adv. Mater. Res.</i> <b>2011</b>, 264–265, 1684–1689. <a href="https://doi.org/10.4028/www.scientific.net/AMR.264-265.1684">doi:10.4028/www.scientific.net/AMR.264-265.1684</a></li>
+        <li id="ref-24">Juncosa Rivera, R.; Meijide Failde, R.; Delgado Martín, J. Therapeutic characteristics of Galician mineral and thermal waters (NW Spain) ascribed to their local/regional geological setting. <i>Sustain. Water Resour. Manag.</i> <b>2019</b>, 5, 83–99. <a href="https://doi.org/10.1007/s40899-017-0112-9">doi:10.1007/s40899-017-0112-9</a></li>
+        <li id="ref-25">López, D. L.; Araujo, P. A.; Outeiriño, I. D.; et al. Geochemical signatures of the groundwaters from Ourense thermal springs, Galicia, Spain. <i>Sustain. Water Resour. Manag.</i> <b>2019</b>, 5, 103–116. <a href="https://doi.org/10.1007/s40899-018-0239-3">doi:10.1007/s40899-018-0239-3</a></li>
+        <li id="ref-26">Pascoal-Ferreira, P.; Glez-Peña, D.; Miranda, C.; et al. Are there benefits from thermal bacteria for health? The hydrogenome role. <i>Water</i> <b>2021</b>, 13, 1439. <a href="https://doi.org/10.3390/w13111439">doi:10.3390/w13111439</a></li>
+        <li id="ref-27">Lukkari, T.; Taavitsainen, M.; Väisänen, A.; et al. Effects of heavy metals on earthworms along contamination gradients in organic rich soils. <i>Ecotoxicol. Environ. Saf.</i> <b>2004</b>, 59, 340–348. <a href="https://doi.org/10.1016/j.ecoenv.2003.09.011">doi:10.1016/j.ecoenv.2003.09.011</a></li>
+        <li id="ref-28">Bolan, S.; Wijesekara, H.; Ireshika, A.; et al. Tungsten contamination, behavior and remediation in complex environmental settings. <i>Environ. Int.</i> <b>2023</b>, 181, 108276. <a href="https://doi.org/10.1016/j.envint.2023.108276">doi:10.1016/j.envint.2023.108276</a></li>
+        <li id="ref-29">Wang, Y.; Li, P.; Guo, Q.; et al. Environmental biogeochemistry of high arsenic geothermal fluids. <i>Appl. Geochem.</i> <b>2018</b>, 97, 81–92. <a href="https://doi.org/10.1016/j.apgeochem.2018.07.015">doi:10.1016/j.apgeochem.2018.07.015</a></li>
+        <li id="ref-30">Palmer, M. R.; Edmond, J. M. The strontium isotope budget of the modern ocean. <i>Earth Planet. Sci. Lett.</i> <b>1989</b>, 92, 11–26. <a href="https://doi.org/10.1016/0012-821X(89)90017-4">doi:10.1016/0012-821X(89)90017-4</a></li>
+        <li id="ref-31">Bayon, G.; Freslon, N.; Germain, Y.; et al. A global survey of radiogenic strontium isotopes in river sediments. <i>Chem. Geol.</i> <b>2021</b>, 559, 119958. <a href="https://doi.org/10.1016/j.chemgeo.2020.119958">doi:10.1016/j.chemgeo.2020.119958</a></li>
+        <li id="ref-32">Dasch, E. J. Strontium isotopes in weathering profiles, deep-sea sediments, and sedimentary rocks. <i>Geochim. Cosmochim. Acta</i> <b>1969</b>, 33, 1521–1552. <a href="https://doi.org/10.1016/0016-7037(69)90153-7">doi:10.1016/0016-7037(69)90153-7</a></li>
+      </ol>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section id="about" aria-labelledby="h-about">
+      <h2 class="sec" id="h-about">About this work</h2>
+      <div class="prose">
+        <p><b>Author.</b> Xoel López Vázquez carried out the sampling, sample preparation, ICP-MS-TOF measurements and data analysis as his BSc thesis (Traballo Fin de Grao, Faculty of Chemistry, Universidade de Vigo, June 2026) and the September 2026 campaign afterwards.</p>
+        <p><b>Acknowledgements.</b> To the thesis supervisor, Marta, for her guidance; to the technical staff of CACTI, Universidade de Vigo, for instrument set-up and the MC-ICP-MS measurements; and to the author’s family for help during field sampling.</p>
+        <p><b>How to cite.</b> López Vázquez, X. Geogenic arsenic in a small schist-hosted stream: multi-element, seasonal and <sup>87</sup>Sr/<sup>86</sup>Sr evidence from Nogueiredo (NW Spain). Working paper, December 2026. https://xlopvaz.github.io/nogueiredo-study/</p>
+        <p><b>Data and code.</b> All data on this page are in <a href="data/data.json">data/data.json</a>; the page source is at <a href="https://github.com/xlopvaz/nogueiredo-study">github.com/xlopvaz/nogueiredo-study</a>. The earlier thesis website remains at <a href="https://xlopvaz.github.io/environmental_study/">xlopvaz.github.io/environmental_study</a>.</p>
+      </div>
+    </section>
+
+  </article>
+</div>
+
+<footer class="site">
+  <div class="inner">
+    <div>
+      <h4>Nogueiredo Study</h4>
+      <p>Multi-element and Sr-isotope evidence on the origin of arsenic in a small stream supplying drinking water in Castrelo de Miño, Ourense (NW Spain).</p>
+      <p style="color:#8fa3b5">Working paper, not peer reviewed. Version 14 December 2026.</p>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p><a href="mailto:xoel.lopez.vazquez@rai.usc.es">xoel.lopez.vazquez@rai.usc.es</a></p>
+      <p><a href="https://github.com/xlopvaz">github.com/xlopvaz</a></p>
+    </div>
+    <div>
+      <h4>Resources</h4>
+      <p><a href="data/data.json">Data (JSON)</a></p>
+      <p><a href="https://github.com/xlopvaz/nogueiredo-study">Source code</a></p>
+    </div>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+<script src="assets/vendor/d3.min.js" defer></script>
+<script src="assets/vendor/leaflet/leaflet.js" defer></script>
+<script src="assets/js/figures.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
