@@ -1,30 +1,22 @@
-/* Nogueiredo study — page behaviour: reading progress, contents tracking, reveal on scroll */
+/* Nogueiredo — page behaviour: reading progress, solid nav after the hero, reveal on scroll */
 (function () {
   'use strict';
   const bar = document.getElementById('progress');
-  const current = document.getElementById('current-sec');
-  const links = Array.from(document.querySelectorAll('#toc-list a'));
-  const targets = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-
+  const nav = document.getElementById('nav');
+  const hero = document.querySelector('.hero');
   function onScroll() {
     const h = document.documentElement;
-    const p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
-    bar.style.width = (p * 100).toFixed(2) + '%';
-    let active = null;
-    for (const t of targets) { if (t.getBoundingClientRect().top < 140) active = t; }
-    links.forEach(a => a.classList.toggle('is-active', active && a.getAttribute('href') === '#' + active.id));
-    const label = active ? links.find(a => a.getAttribute('href') === '#' + active.id) : null;
-    if (current) { current.textContent = label ? label.textContent : ''; current.classList.toggle('is-on', !!label && h.scrollTop > 500); }
+    bar.style.width = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) * 100).toFixed(2) + '%';
+    nav.classList.toggle('is-solid', h.scrollTop > (hero ? hero.offsetHeight - 70 : 200));
   }
   let ticking = false;
   window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(() => { onScroll(); ticking = false; }); ticking = true; } }, { passive: true });
   onScroll();
-
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.story__text, .story__fig, .card, .takeaways li, .timeline').forEach(e => e.classList.add('reveal'));
   const items = document.querySelectorAll('.reveal');
-  if (reduce || !('IntersectionObserver' in window)) items.forEach(i => i.classList.add('is-in'));
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) items.forEach(i => i.classList.add('is-in'));
   else {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' });
     items.forEach(i => io.observe(i));
   }
 })();

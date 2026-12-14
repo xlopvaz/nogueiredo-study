@@ -25,7 +25,7 @@
     .on('focus', function (e, d) { const r = this.getBoundingClientRect(); showTip({ clientX: r.right, clientY: r.top }, fn(d)); }).on('blur', hideTip);
 
   function frame(id, aspect, margin) {
-    const host = document.getElementById(id); if (!host) return null;
+    const host = document.getElementById(id); if (!host || host.closest('[hidden]')) return null;
     host.innerHTML = '';
     const W = Math.max(260, host.clientWidth || 600);
     const H = Math.round(W * aspect);
@@ -66,9 +66,13 @@
   /* ---------- numbers in text ---------- */
   function fillNumbers() {
     const s = D.seasonal, set = (k, v) => document.querySelectorAll(`[data-k="${k}"]`).forEach(n => n.textContent = v);
-    set('fac-min', '×' + fmt(d3.min(s.factor), 2)); set('fac-max', '×' + fmt(d3.max(s.factor), 2)); set('fac-med', '×' + fmt(s.median, 2));
+    set('fac-min', '×' + fmt(d3.min(s.factor), 2)); set('fac-max', '×' + fmt(d3.max(s.factor), 2)); set('fac-med', fmt(s.median, 2));
     set('r2', Math.round(s.r2 * 100) + '%'); set('cook12', fmt(s.cook[11], 2)); set('cookthr', fmt(s.cook_thr, 2));
     set('pca1-1', Math.round(D.pca_stream.var[0] * 100) + '%');
+    set('r2v', fmt(s.r2, 2));
+    const sepAs = stream.map(i => D.sep[i]['75As']);
+    set('sep-range', fmt(d3.min(sepAs), 1) + '–' + fmt(d3.max(sepAs), 1));
+    set('n-sep', sepAs.filter(v => v > LIMIT).length + '/' + sepAs.length);
     set('srm', fmt(D.srm.measured, 5) + ' ± ' + fmt(D.srm.sd2, 5));
     set('rinvca', fmt(D.iso_stats.R_vs_invCa[0], 2)); set('pinvca', fmt(D.iso_stats.R_vs_invCa[1], 3));
     set('ras', fmt(D.iso_stats.As_vs_R[0], 2)); set('pas', fmt(D.iso_stats.As_vs_R[1], 3));
@@ -173,7 +177,7 @@
 
   /* ---------- Fig 3c: element factors ---------- */
   function elements() {
-    const f = frame('chart-elements', 1.04, { l: 34, b: 42, t: 22, r: 16 }); if (!f) return; panelTag(f, 'c');
+    const f = frame('chart-elements', 1.04, { l: 34, b: 42, t: 22, r: 16 }); if (!f) return; panelTag(f, 'b');
     const E = D.seasonal.elem, order = ['As', 'Fe', 'Co', 'Sr', 'Ca', 'Ba'];
     const y = d3.scaleBand().domain(order).range([0, f.ih]).padding(.38);
     const x = d3.scaleLinear().domain([0.6, 2.4]).range([0, f.iw]);
@@ -396,7 +400,7 @@
     axisTitle(f, '1/Ca (L/mg)', 'x'); axisTitle(f, '⁸⁷Sr/⁸⁶Sr, water', 'y');
   }
   function asrChart() {
-    const f = frame('chart-asr', 0.95, { l: 44, b: 42, t: 22, r: 12 }); if (!f) return; panelTag(f, 'c');
+    const f = frame('chart-asr', 0.95, { l: 44, b: 42, t: 22, r: 12 }); if (!f) return; panelTag(f, 'b');
     const pts = waterPts();
     const x = d3.scaleLinear().domain([0.715, 0.727]).range([0, f.iw]), y = d3.scaleLinear().domain([0, 14]).range([f.ih, 0]);
     f.g.append('g').attr('class', 'grid').call(d3.axisLeft(y).ticks(5).tickSize(-f.iw).tickFormat(''));
@@ -411,45 +415,75 @@
     axisTitle(f, '⁸⁷Sr/⁸⁶Sr, water', 'x'); axisTitle(f, 'Dissolved As (µg/L)', 'y');
   }
 
-  /* ---------- Fig 1: map ---------- */
+  /* ---------- Map ---------- */
   function map() {
     const host = document.getElementById('map'); if (!host || typeof L === 'undefined') return;
-    const m = L.map(host, { scrollWheelZoom: false, zoomControl: true, attributionControl: true });
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(m);
-    const ramp = d3.scaleSequential(d3.interpolateRgbBasis(['#dbe9e7', '#7fb3b1', '#e3b25d', '#c0562f', '#6b1d0f'])).domain([0, 26]).clamp(true);
+    const m = L.map(host, { scrollWheelZoom: false, zoomControl: false, attributionControl: true, tap: true });
+    L.control.zoom({ position: 'topright' }).addTo(m);
+    const bases = {
+      sat: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Imagery © Esri, Maxar, Earthstar Geographics, GIS User Community' }),
+      map: L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { maxZoom: 19, subdomains: 'abcd', attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors © <a href="https://carto.com/attributions">CARTO</a>' }),
+      topo: L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { maxZoom: 17, subdomains: 'abc', attribution: '© OpenStreetMap contributors, SRTM · style © <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)' })
+    };
+    let base = bases.sat.addTo(m);
+    const ramp = d3.scaleSequential(d3.interpolateRgbBasis(['#e9f4f2', '#8fd3d6', '#f2c46b', '#e5774f', '#a8321a'])).domain([0, 26]).clamp(true);
+    const rad = d3.scaleSqrt().domain([0, 26]).range([5, 15]);
     const P2 = { m8: 'P8', m15: 'P15', m21: 'P21', m24: 'P24', m25: 'P25' };
+    const ISO = { P8: 'W1', P15: 'W2', P21: 'W3', P24: 'W4', P25: 'W5' };
+    const LANDMARK = { m1: 'Water intake', m11: 'ETAP cascade', m12: 'Sewage pipe', m14: 'Confluence', m19: 'As input', m20: 'Confluence', m23: 'Miño · nautical park', m24: 'Mouth · Miño', m25: 'Thermal / mining zone' };
+    const ZONE = { alta: 'Upper stream', baixa: 'Lower stream', mino: 'Miño River', termal: 'Thermal / mining zone' };
     const sepId = id => id === 'm25' ? 'm26' : id;
     const course = D.coords.filter(p => p.num <= 22).map(p => [p.lat, p.lon]);
-    L.polyline(course, { color: '#2f6d8f', weight: 2, opacity: .45, dashArray: '4 5' }).addTo(m);
+    L.polyline(course, { color: '#ffffff', weight: 6, opacity: .25 }).addTo(m);
+    L.polyline(course, { color: '#8fd3d6', weight: 2.5, opacity: .95 }).addTo(m);
     const layer = L.layerGroup().addTo(m);
-    let mode = 'march';
+    const card = document.getElementById('map-card');
+    let mode = 'march', selected = null;
+    function showCard(p) {
+      selected = p.id;
+      const mA = D.mar[p.id] ? D.mar[p.id]['75As'] : null, sA = D.sep[sepId(p.id)] ? D.sep[sepId(p.id)]['75As'] : null;
+      const isP = P2[p.id];
+      card.innerHTML = `<h3>${p.id}${LANDMARK[p.id] ? ' · ' + LANDMARK[p.id] : ''}</h3><p class="zone">${ZONE[p.zone] || ''}</p>
+        <div class="vals"><div><b style="color:${mA != null && mA > LIMIT ? '#e5774f' : '#fff'}">${fmt(mA, 1)}</b><span>µg/L As · March</span></div>
+        <div><b style="color:${sA != null && sA > LIMIT ? '#e5774f' : '#fff'}">${fmt(sA, 1)}</b><span>µg/L As · September</span></div></div>
+        <p class="extra">${mA && sA ? `Change ×${fmt(sA / mA, 2)}` : ''}${isP ? ` · <sup>87</sup>Sr/<sup>86</sup>Sr ${fmt(D.iso[ISO[isP]].ratio, 5)} (12 Mar)` : ''}${p.id === 'm25' ? '<br>September value from the equivalent river point (m26).' : ''}</p>`;
+      draw();
+    }
     function draw() {
       layer.clearLayers();
       D.coords.forEach(p => {
-        const sid = mode === 'march' ? p.id : sepId(p.id);
-        const rec = mode === 'march' ? D.mar[p.id] : D.sep[sid];
+        const rec = mode === 'march' ? D.mar[p.id] : D.sep[sepId(p.id)];
         const as = rec ? rec['75As'] : null;
-        const isP = P2[p.id];
-        const c = L.circleMarker([p.lat, p.lon], { radius: isP ? 8 : 6.5, color: isP ? '#15202b' : '#ffffff', weight: isP ? 2.2 : 1.2, fillColor: as != null ? ramp(as) : '#bbb', fillOpacity: .95 });
-        const isoK = { P8: 'W1', P15: 'W2', P21: 'W3', P24: 'W4', P25: 'W5' }[isP];
-        const html = `<div style="font-family:IBM Plex Sans,sans-serif;font-size:12.5px;line-height:1.5"><b>${p.id}</b>${mode === 'sept' && sid !== p.id ? ` (September ${sid})` : ''} · ${p.zone_en}<br>`
-          + `As <b>${fmt(as, 1)}</b> µg/L (${mode === 'march' ? '2 Mar' : '9 Sep'} 2026)<br>`
-          + (rec ? `Ca ${fmt(rec['44Ca'], 0)} · Sr ${fmt(rec['88Sr'], 1)} µg/L<br>` : '')
-          + (isP ? `<span style="color:#0e5a63">Campaign 2 point ${isP}: <sup>87</sup>Sr/<sup>86</sup>Sr ${fmt(D.iso[isoK].ratio, 5)}</span><br>` : '')
-          + `<span style="color:#6b7680">${p.lat.toFixed(5)}, ${p.lon.toFixed(5)}</span></div>`;
-        c.bindPopup(html); c.bindTooltip(`${p.id}: ${fmt(as, 1)} µg/L`, { direction: 'top', offset: [0, -6] });
+        const on = selected === p.id;
+        const c = L.circleMarker([p.lat, p.lon], { radius: as != null ? rad(as) : 5, color: on ? '#ffffff' : (P2[p.id] ? '#0c2230' : 'rgba(255,255,255,.85)'), weight: on ? 3 : (P2[p.id] ? 2.4 : 1.2), fillColor: as != null ? ramp(as) : '#999', fillOpacity: .95 });
+        c.bindTooltip(`${p.id} · ${fmt(as, 1)} µg/L`, { direction: 'top', offset: [0, -8], className: 'map-tip' });
+        c.on('click', () => showCard(p));
         layer.addLayer(c);
+        if (LANDMARK[p.id] && ['m1', 'm11', 'm19', 'm24', 'm25'].includes(p.id)) {
+          L.tooltip({ permanent: true, direction: 'right', offset: [rad(as || 0) + 4, 0], className: 'map-label' }).setLatLng([p.lat, p.lon]).setContent(LANDMARK[p.id]).addTo(layer);
+        }
       });
     }
     draw();
-    m.fitBounds(L.latLngBounds(D.coords.map(p => [p.lat, p.lon])).pad(0.12));
+    m.fitBounds(L.latLngBounds(D.coords.map(p => [p.lat, p.lon])).pad(0.18));
     document.querySelectorAll('[data-map]').forEach(b => b.addEventListener('click', () => {
       mode = b.dataset.map; document.querySelectorAll('[data-map]').forEach(o => o.setAttribute('aria-pressed', o === b)); draw();
     }));
+    document.querySelectorAll('[data-base]').forEach(b => b.addEventListener('click', () => {
+      m.removeLayer(base); base = bases[b.dataset.base].addTo(m); base.bringToBack();
+      document.querySelectorAll('[data-base]').forEach(o => o.setAttribute('aria-pressed', o === b));
+    }));
     const stops = d3.range(0, 1.01, .1).map(t => ramp(t * 26)).join(',');
-    document.getElementById('map-key').innerHTML = `As (µg/L) <span>0</span><span class="ramp" style="background:linear-gradient(90deg,${stops})"></span><span>26</span><span style="margin-left:1rem"><svg width="14" height="14"><circle cx="7" cy="7" r="5" fill="#ccc" stroke="#15202b" stroke-width="2"/></svg> campaign-2 point</span>`;
+    document.getElementById('map-legend').innerHTML = `Dissolved arsenic (µg/L)<div class="ramp" style="background:linear-gradient(90deg,${stops})"></div><div class="ends"><span>0</span><span>10 limit</span><span>26</span></div><div style="margin-top:.45rem;color:rgba(255,255,255,.7)">Circle size = arsenic · dark ring = isotope point</div>`;
     new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { m.invalidateSize(); o.disconnect(); } }).observe(host);
   }
+
+  /* ---------- Explore tabs ---------- */
+  const TAB_RENDER = { 'tab-heat': () => heat(), 'tab-pca': () => pca(), 'tab-corr': () => corr() };
+  document.querySelectorAll('[role="tab"]').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('[role="tab"]').forEach(o => { const on = o === t; o.setAttribute('aria-selected', on); document.getElementById(o.getAttribute('aria-controls')).hidden = !on; });
+    if (D) TAB_RENDER[t.getAttribute('aria-controls')]();
+  }));
 
   /* ---------- Supplementary tables ---------- */
   let suppKey = 'S1', suppRows = [], suppCols = [];
